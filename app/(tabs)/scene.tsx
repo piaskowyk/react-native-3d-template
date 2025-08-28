@@ -1,11 +1,11 @@
 import { View } from "react-native";
 import { Canvas, useCanvasEffect } from "react-native-wgpu";
 
-import { runOnUI } from "react-native-reanimated";
 import {
   enableGPUForWorklets,
   makeWebGPURenderer,
   requireUI,
+  runOnBackground,
 } from "react-native-webgpu-worklets";
 
 export default function Cube() {
@@ -18,7 +18,7 @@ export default function Cube() {
     const adapter = await navigator.gpu.requestAdapter();
     const device = await adapter?.requestDevice();
 
-    runOnUI(async () => {
+    runOnBackground(async () => {
       "worklet";
       const THREE = requireUI("threejs");
 
